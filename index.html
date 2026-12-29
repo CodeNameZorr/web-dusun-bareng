@@ -1,401 +1,224 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Padukuhan Bareng — Desa Kemiri, Tanjungsari</title>
-  <!-- Favicon (Ikon di Tab Browser) -->
-  <link rel="icon" type="image/jpeg" href="media/logo.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --primary: #0f766e;
-      --primary-dark: #0d5c56;
-      --accent: #14b8a6;
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    /* Navbar */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-container {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0.75rem 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 800;
-      font-size: 1.1rem;
-    }
-
-    .brand img {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--primary);
-    }
-
-    .brand-text span {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 500;
-      color: var(--muted);
-      margin-top: -2px;
-    }
-
-    nav {
-      display: flex;
-      gap: 1.5rem;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: color 0.2s;
-    }
-
-    nav a:hover {
-      color: var(--primary);
-    }
-
-    /* Hero Section */
-    .hero {
-      position: relative;
-      min-height: 75vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: #ffffff;
-      padding: 4rem 1.5rem;
-      background: linear-gradient(rgba(15, 23, 42, 0.62), rgba(15, 23, 42, 0.72)),
-                  url('media/gerbang.jpg') center/cover no-repeat;
-    }
-
-    .hero-content {
-      max-width: 780px;
-    }
-
-    .hero-logo {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid #ffffff;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-      margin-bottom: 1.25rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 5vw, 3.25rem);
-      font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 1rem;
-    }
-
-    .hero p {
-      font-size: 1.1rem;
-      color: #e2e8f0;
-      margin-bottom: 2rem;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 0.8rem 1.75rem;
-      border-radius: 999px;
-      background-color: var(--primary);
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 600;
-      transition: background 0.2s, transform 0.2s;
-    }
-
-    .btn:hover {
-      background-color: var(--primary-dark);
-      transform: translateY(-2px);
-    }
-
-    /* Sections */
-    section {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 4.5rem 1.5rem;
-    }
-
-    .section-title {
-      text-align: center;
-      margin-bottom: 2.75rem;
-    }
-
-    .section-title h2 {
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 0.5rem;
-    }
-
-    .section-title p {
-      color: var(--muted);
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    /* About Grid */
-    .about-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2.5rem;
-      align-items: center;
-    }
-
-    .about-img {
-      width: 100%;
-      height: 320px;
-      object-fit: cover;
-      border-radius: 16px;
-      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
-    }
-
-    .about-text h3 {
-      font-size: 1.5rem;
-      margin-bottom: 1rem;
-      color: var(--primary-dark);
-    }
-
-    .about-text p {
-      color: var(--muted);
-      margin-bottom: 1rem;
-    }
-
-    /* Cards Grid */
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.75rem;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      transition: transform 0.25s, box-shadow 0.25s;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.08);
-    }
-
-    .card img {
-      width: 100%;
-      height: 210px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .card-body {
-      padding: 1.25rem 1.5rem;
-    }
-
-    .card-body h3 {
-      font-size: 1.15rem;
-      margin-bottom: 0.5rem;
-      color: var(--text);
-    }
-
-    .card-body p {
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-
-    /* Footer */
-    footer {
-      background-color: #0f172a;
-      color: #cbd5e1;
-      text-align: center;
-      padding: 2.5rem 1.5rem;
-    }
-
-    footer .footer-logo {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      object-fit: cover;
-      margin-bottom: 0.75rem;
-      border: 2px solid #334155;
-    }
-
-    footer p {
-      font-size: 0.9rem;
-      color: #94a3b8;
-    }
-
-    /* Mobile Responsive */
-    @media (max-width: 640px) {
-      nav {
-        display: none;
-      }
-      .hero {
-        min-height: 65vh;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Padukuhan Bareng | Kemiri, Tanjungsari, Gunungkidul</title>
+<link rel="icon" type="image/jpeg" href="media/logo_Kim_padukuhan_bareng.jpg">
+<meta name="description" content="Profil Padukuhan Bareng (Lawejo), Kalurahan Kemiri, Kapanewon Tanjungsari, Gunungkidul.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--hutan:#10291f;--daun:#2f6b4a;--emas:#f2b84b;--kertas:#f8f4ea;--teks:#1d241f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--kertas);color:var(--teks);line-height:1.7;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:var(--emas);z-index:20}
+nav{position:fixed;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;padding:18px 6vw;color:#fff;z-index:10;transition:.3s}
+nav.solid{background:rgba(16,41,31,.92);backdrop-filter:blur(10px);padding:11px 6vw}
+.logo{font:800 1.5rem Fraunces,serif}.logo b,.hero em{color:var(--emas);font-style:normal}
+.menu{display:flex;gap:26px;font-size:.92rem}.menu a:hover,.menu a.on{color:var(--emas)}
+#burger{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff;padding:100px 6vw 70px;position:relative;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background:var(--hutan) url(media/gerbang.jpg) center/cover;animation:zoom 18s ease-in-out infinite alternate;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(16,41,31,.65),rgba(16,41,31,.55) 55%,var(--hutan));z-index:-1}
+@keyframes zoom{to{transform:scale(1.14)}}
+.hero h1{font-size:clamp(3rem,11vw,7rem);margin:6px 0 14px}
+.hero p{max-width:560px}
+.hero>*:not(.bg){animation:naik .9s both}.hero h1{animation-delay:.15s!important}.hero p{animation-delay:.3s!important}
+@keyframes naik{from{opacity:0;transform:translateY(34px)}}
+.btn{display:inline-block;margin-top:28px;padding:13px 30px;border-radius:40px;background:var(--emas);color:var(--hutan);font-weight:700;transition:.25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(242,184,75,.4)}
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:44px}
+.stat{min-width:125px;padding:16px;border:1px solid rgba(255,255,255,.22);border-radius:16px;background:rgba(255,255,255,.08);backdrop-filter:blur(8px)}
+.stat strong{display:block;font:800 1.9rem Fraunces,serif;color:var(--emas)}
+.marquee{background:var(--emas);color:var(--hutan);overflow:hidden;white-space:nowrap;font-weight:700;padding:12px 0}
+.marquee div{display:inline-block;animation:jalan 22s linear infinite}
+@keyframes jalan{to{transform:translateX(-50%)}}
+section{padding:90px 6vw;scroll-margin-top:40px}
+.wrap{max-width:1100px;margin:auto}
+.label{color:var(--daun);font-weight:700;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase}
+h2{font-size:clamp(1.9rem,4.5vw,3rem);margin:8px 0 26px}
+.dua{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px;align-items:center}
+.foto{border-radius:22px;overflow:hidden;box-shadow:0 22px 50px rgba(16,41,31,.18);cursor:zoom-in}
+.foto img{transition:transform .7s}.foto:hover img{transform:scale(1.07)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:#fff;color:var(--teks);border-radius:20px;overflow:hidden;box-shadow:0 8px 28px rgba(16,41,31,.08);transition:box-shadow .3s,translate .3s}
+.card:hover{translate:0 -8px;box-shadow:0 20px 40px rgba(16,41,31,.18)}
+.card .isi{padding:22px}.card h3{margin-bottom:8px;font-size:1.3rem}
+.thumb{aspect-ratio:16/10;background:linear-gradient(135deg,#dfe8da,#efe2c4);display:grid;place-items:center;color:#5d6b5f;overflow:hidden;font-size:.9rem}
+.thumb img{height:100%;object-fit:cover}
+.gelap{background:var(--hutan);color:#fff}.gelap .label{color:var(--emas)}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.mini div{border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:16px;font-size:.9rem}
+.mini b{display:block;color:var(--emas);font-size:1rem}
+.slider{max-width:760px;margin:auto;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none}
+.track{display:flex;transition:transform .7s cubic-bezier(.25,.8,.3,1)}
+.slide{min-width:100%;text-align:center;padding:10px 18px}
+.ava{width:92px;height:92px;border-radius:50%;margin:0 auto 12px;border:4px solid var(--emas);overflow:hidden;background:#e8e2d2;display:grid;place-items:center;font-size:2rem}
+.bintang{color:var(--emas);letter-spacing:4px;margin:6px 0 14px}
+.dots{display:flex;justify-content:center;gap:9px;margin-top:22px}
+.dots button{width:10px;height:10px;border:0;border-radius:10px;background:#c9c3b2;cursor:pointer;transition:.3s}
+.dots button.on{width:30px;background:var(--daun)}
+iframe{width:100%;height:360px;border:0;border-radius:22px}
+.sosmed a{display:block;background:#fff;border-radius:16px;padding:14px 20px;margin-bottom:12px;transition:.25s}
+.sosmed a:hover{transform:translateX(8px);background:var(--emas)}
+footer{background:var(--hutan);color:#fff;text-align:center;padding:34px 6vw;font-size:.9rem}
+#atas{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;border:0;background:var(--emas);font-size:1.2rem;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:9}
+#atas.on{opacity:1;pointer-events:auto}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;place-items:center;z-index:30;padding:24px;cursor:zoom-out}
+#lb img{max-width:100%;max-height:90vh;width:auto}
+.js .reveal{opacity:0;transform:translateY(40px);transition:.8s}.js .reveal.in{opacity:1;transform:none}
+@media(max-width:780px){#burger{display:block}.menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:14px;padding:20px 6vw;background:var(--hutan)}.menu.buka{display:flex}.stat{min-width:100px}section{padding:64px 6vw}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
+<div id="bar"></div>
+<nav>
+  <a class="logo" href="#beranda">Bareng<b>.</b></a>
+  <button id="burger" aria-label="Menu">☰</button>
+  <div class="menu"><a href="#tentang">Tentang</a><a href="#profil">Profil</a><a href="#kesenian">Kesenian</a><a href="#wisata">Wisata</a><a href="#kegiatan">Kegiatan</a><a href="#suara">Suara Warga</a><a href="#kontak">Kontak</a></div>
+</nav>
 
-  <!-- Navbar -->
-  <header>
-    <div class="nav-container">
-      <a href="#beranda" class="brand">
-        <img src="media/logo.jpg" alt="Logo KIM Padukuhan Bareng">
-        <div class="brand-text">
-          Padukuhan Bareng
-          <span>KIM Tanjungsari • Gunungkidul</span>
-        </div>
-      </a>
-      <nav>
-        <a href="#beranda">Beranda</a>
-        <a href="#profil">Profil</a>
-        <a href="#potensi">Potensi &amp; Budaya</a>
-        <a href="#galeri">Galeri</a>
-      </nav>
-    </div>
-  </header>
+<header class="hero" id="beranda">
+  <div class="bg"></div>
+  <span>Sugeng rawuh di</span>
+  <h1>Padukuhan <em>Bareng</em></h1>
+  <p>Lawejo, Kalurahan Kemiri, Kapanewon Tanjungsari, Gunungkidul, D.I. Yogyakarta</p>
+  <a class="btn" href="#tentang">Mulai Eksplor ↓</a>
+  <div class="stats">
+    <div class="stat"><strong data-n="165">165</strong>Keluarga</div>
+    <div class="stat"><strong data-n="343">343</strong>Laki-laki</div>
+    <div class="stat"><strong data-n="335">335</strong>Perempuan</div>
+    <div class="stat"><strong data-n="1">1</strong>RW</div>
+    <div class="stat"><strong data-n="6">6</strong>RT</div>
+  </div>
+</header>
+<div class="marquee" aria-hidden="true"><div id="jalan">Gotong Royong ✦ Jathilan ✦ Reog Klasik ✦ Electone ✦ Telaga ✦ Pertanian ✦ Peternakan ✦&nbsp;</div></div>
 
-  <!-- Hero Section -->
-  <div id="beranda" class="hero">
-    <div class="hero-content">
-      <img src="media/logo.jpg" alt="Logo KIM Padukuhan Bareng" class="hero-logo">
-      <h1>Selamat Datang di Padukuhan Bareng</h1>
-      <p>Kelurahan Kemiri, Kapanewon Tanjungsari, Kabupaten Gunungkidul. Mengenal lebih dekat kekayaan alam, seni budaya, dan kebersamaan masyarakat kami.</p>
-      <a href="#profil" class="btn">Jelajahi Padukuhan</a>
+<section id="tentang"><div class="wrap dua">
+  <div class="reveal">
+    <span class="label">Tentang Kami</span><h2>Hidup guyub, maju bareng</h2>
+    <p>Nama <b>"Bareng"</b> mencerminkan semangat gotong royong dan kebersamaan warga, baik dalam kegiatan pertanian maupun acara sosial. Setiap tahun padukuhan mengadakan festival budaya dan pertanian yang dinantikan warga dan pengunjung.</p>
+    <br><p><b>678 jiwa</b> tinggal di wilayah seluas <b>123 hektare</b>. Ekonomi warga ditopang pertanian dan peternakan, terutama sapi dan kambing.</p>
+  </div>
+  <div class="foto reveal"><img src="media/gerbang.jpg" alt="Gerbang Padukuhan Bareng"></div>
+</div></section>
+
+<section id="profil" style="padding-top:0"><div class="wrap dua">
+  <div class="foto reveal"><img src="media/balai.jpg" alt="Balai Padukuhan Bareng"></div>
+  <div class="reveal">
+    <span class="label">Profil Singkat</span><h2>Fasilitas dan warga</h2>
+    <p>📚 <b>Pendidikan:</b> TK dan PAUD.</p>
+    <p>🤝 <b>Organisasi:</b> Kelompok Informasi Masyarakat (KIM) dan Karang Taruna.</p>
+    <p>🌾 <b>Mata pencaharian:</b> pertanian dan peternakan.</p>
+    <p>🏠 <b>Fasilitas umum:</b> Balai Desa, Masjid, dan Lapangan Voli.</p>
+  </div>
+</div></section>
+
+<section id="kesenian" style="background:#efe8d6"><div class="wrap">
+  <span class="label">Kesenian</span><h2>Budaya yang kami jaga</h2>
+  <div class="grid">
+    <article class="card reveal"><div class="thumb">Foto Jathilan menyusul</div><div class="isi"><h3>Jathilan</h3><p>Tarian tradisional yang menggambarkan prajurit berkuda.</p></div></article>
+    <article class="card reveal"><div class="thumb foto" style="border-radius:0"><img src="media/reog.jpg" alt="Reog Klasik"></div><div class="isi"><h3>Reog Klasik</h3><p>Seni pertunjukan berisi tarian, musik, dan drama dengan keunikan tersendiri.</p></div></article>
+    <article class="card reveal"><div class="thumb foto" style="border-radius:0"><img src="media/electone.jpg" alt="Electone"></div><div class="isi"><h3>Electone</h3><p>Musik modern dengan sentuhan musik Jawa, siap meramaikan acara.</p></div></article>
+  </div>
+</div></section>
+
+<section id="wisata" class="gelap"><div class="wrap dua">
+  <div class="foto reveal"><img src="media/telaga.jpg" alt="Telaga Padukuhan Bareng"></div>
+  <div class="reveal">
+    <span class="label">Wisata Lokal</span><h2>Telaga Bareng</h2>
+    <p>Telaga seluas ± 2,5 hektare untuk bersantai bersama keluarga.</p>
+    <div class="mini">
+      <div><b>🎣 Pemancingan</b>Sekitar Rp50.000 per hari</div>
+      <div><b>🛶 Rakit Dayung</b>Biaya seikhlasnya</div>
+      <div><b>🏃 Jogging Track</b>Mengelilingi telaga</div>
+      <div><b>🌱 Kebun Buah</b>Dalam proses pembuatan</div>
     </div>
   </div>
+</div></section>
 
-  <!-- Profil Section -->
-  <section id="profil">
-    <div class="section-title">
-      <h2>Profil Padukuhan</h2>
-      <p>Pusat kegiatan warga, gotong royong, dan informasi masyarakat Padukuhan Bareng.</p>
-    </div>
-    <div class="about-grid">
-      <img src="media/balai.jpg" alt="Balai Padukuhan Bareng" class="about-img">
-      <div class="about-text">
-        <h3>Balai Padukuhan Bareng</h3>
-        <p>Balai Padukuhan Bareng menjadi pusat kegiatan kemasyarakatan, musyawarah warga, pelayanan, serta pelaksanaan berbagai program pemberdayaan masyarakat dan pendidikan.</p>
-        <p>Melalui semangat guyub rukun dan keterbukaan informasi bersama Kelompok Informasi Masyarakat (KIM), Padukuhan Bareng terus berupaya melestarikan tradisi sekaligus mengembangkan potensi lokal.</p>
-      </div>
-    </div>
-  </section>
+<section id="kegiatan"><div class="wrap">
+  <span class="label">Galeri</span><h2>Kegiatan warga</h2>
+  <div class="grid" id="daftar"></div>
+</div></section>
 
-  <!-- Potensi & Budaya Section -->
-  <section id="potensi">
-    <div class="section-title">
-      <h2>Potensi &amp; Seni Budaya</h2>
-      <p>Keindahan alam dan kekayaan kesenian tradisional yang hidup di tengah warga Padukuhan Bareng.</p>
-    </div>
-    <div class="card-grid">
-      <article class="card">
-        <img src="media/telaga.jpg" alt="Telaga Padukuhan Bareng">
-        <div class="card-body">
-          <h3>Telaga Alami</h3>
-          <p>Kawasan telaga yang menjadi bagian penting dari ekosistem lingkungan serta daya tarik alam di sekitar Padukuhan Bareng.</p>
-        </div>
-      </article>
-      <article class="card">
-        <img src="media/reog.jpg" alt="Kesenian Reog">
-        <div class="card-body">
-          <h3>Kesenian Reog</h3>
-          <p>Tradisi seni pertunjukan rakyat yang terus dilestarikan sebagai wujud identitas budaya dan hiburan warga pada acara-acara penting.</p>
-        </div>
-      </article>
-      <article class="card">
-        <img src="media/electone.jpg" alt="Hiburan Electone">
-        <div class="card-body">
-          <h3>Hiburan Masyarakat</h3>
-          <p>Berbagai kegiatan pentas seni dan hiburan musik yang mempererat silaturahmi serta kebersamaan antarwarga.</p>
-        </div>
-      </article>
-    </div>
-  </section>
+<section id="suara" style="background:#efe8d6">
+  <div style="text-align:center"><span class="label">Suara Warga</span><h2>Kata mereka</h2></div>
+  <div class="slider"><div class="track" id="track"></div></div>
+  <div class="dots" id="dots"></div>
+</section>
 
-  <!-- Galeri Section -->
-  <section id="galeri">
-    <div class="section-title">
-      <h2>Galeri Padukuhan</h2>
-      <p>Dokumentasi sudut wilayah dan kegiatan di Padukuhan Bareng.</p>
+<section id="kontak"><div class="wrap">
+  <span class="label">Kontak</span><h2>Mampir ke Bareng</h2>
+  <div class="dua">
+    <iframe loading="lazy" title="Peta Balai Dusun Bareng" src="https://www.google.com/maps?q=WHJ9%2B95G+Lawejo,+Kemiri,+Tanjungsari,+Gunungkidul&output=embed"></iframe>
+    <div class="sosmed">
+      <a href="https://www.instagram.com/kim_padukuhanbareng" target="_blank" rel="noopener"><b>Instagram</b><br>@kim_padukuhanbareng</a>
+      <a href="https://www.tiktok.com/@kim.tanjungkulon" target="_blank" rel="noopener"><b>TikTok</b><br>@kim.tanjungkulon</a>
+      <a href="https://www.facebook.com/search/top?q=Gtk%20Tanjungkulon" target="_blank" rel="noopener"><b>Facebook</b><br>Gtk Tanjungkulon</a>
     </div>
-    <div class="card-grid">
-      <article class="card">
-        <img src="media/gerbang.jpg" alt="Gerbang Padukuhan Bareng">
-        <div class="card-body">
-          <h3>Gerbang Masuk</h3>
-          <p>Pintu gerbang utama sebagai penanda kawasan Padukuhan Bareng.</p>
-        </div>
-      </article>
-      <article class="card">
-        <img src="media/bino.jpg" alt="Dokumentasi Bino">
-        <div class="card-body">
-          <h3>Dokumentasi Warga</h3>
-          <p>Potret kegiatan dan suasana kebersamaan masyarakat setempat.</p>
-        </div>
-      </article>
-      <article class="card">
-        <img src="media/balai.jpg" alt="Balai Padukuhan">
-        <div class="card-body">
-          <h3>Balai Padukuhan</h3>
-          <p>Fasilitas bersama untuk kegiatan warga dan musyawarah desa.</p>
-        </div>
-      </article>
-    </div>
-  </section>
+  </div>
+</div></section>
 
-  <!-- Footer -->
-  <footer>
-    <img src="media/logo.jpg" alt="Logo KIM Padukuhan Bareng" class="footer-logo">
-    <p><strong>Padukuhan Bareng</strong> — Kelurahan Kemiri, Kapanewon Tanjungsari, Gunungkidul</p>
-    <p style="margin-top: 0.35rem;">&copy; 2026 KIM Padukuhan Bareng. Dikelola untuk informasi masyarakat.</p>
-  </footer>
+<footer>© <span id="tahun"></span> Padukuhan Bareng · Kalurahan Kemiri, Tanjungsari, Gunungkidul</footer>
+<button id="atas" aria-label="Ke atas">↑</button>
+<div id="lb"><img alt=""></div>
 
+<script>
+// ====== ISI DATA DI SINI ======
+const kegiatan = [
+  { judul: "Gotong Royong", isi: "[Tanggal dan cerita singkat]", foto: "" },
+  { judul: "Festival Budaya", isi: "[Tanggal dan cerita singkat]", foto: "" },
+  { judul: "Karang Taruna", isi: "[Tanggal dan cerita singkat]", foto: "" }
+];
+const testimoni = [
+  { nama: "Bino", peran: "Ketua Karang Taruna Padukuhan Bareng", foto: "media/bino.jpg", teks: "Sebagai Ketua Karang Taruna, saya bangga melihat semangat gotong royong yang tiada henti di Padukuhan Bareng. Generasi muda kami belajar nilai-nilai kebersamaan dan tanggung jawab di sini." },
+  { nama: "[Nama Pak/Bu Dukuh]", peran: "Dukuh", foto: "", teks: "[Testimoni menyusul]" },
+  { nama: "[Nama warga]", peran: "Warga", foto: "", teks: "[Testimoni menyusul]" }
+];
+// ==============================
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+$('#daftar').innerHTML = kegiatan.map(k => `<article class="card reveal"><div class="thumb ${k.foto ? 'foto' : ''}">${k.foto ? `<img src="${k.foto}" alt="${k.judul}">` : 'Foto menyusul'}</div><div class="isi"><h3>${k.judul}</h3><p>${k.isi}</p></div></article>`).join('');
+$('#track').innerHTML = testimoni.map(t => `<div class="slide"><div class="ava">${t.foto ? `<img src="${t.foto}" alt="${t.nama}" draggable="false">` : '👤'}</div><h3>${t.nama}</h3><small>${t.peran}</small><div class="bintang">★★★★★</div><p><i>"${t.teks}"</i></p></div>`).join('');
+$('#jalan').innerHTML += $('#jalan').innerHTML;
+$('#tahun').textContent = new Date().getFullYear();
+
+// Testimoni: geser sendiri, bisa digeser manual, berhenti saat disentuh
+let i = 0, timer, x0 = null;
+const slider = $('.slider');
+function ke(n){ i = (n + testimoni.length) % testimoni.length; $('#track').style.transform = `translateX(${-i*100}%)`; $$('#dots button').forEach((d,j) => d.classList.toggle('on', j === i)); }
+function mulai(){ clearInterval(timer); timer = setInterval(() => ke(i+1), 4000); }
+testimoni.forEach((_,j) => { const b = document.createElement('button'); b.ariaLabel = 'Testimoni ' + (j+1); b.onclick = () => { ke(j); mulai(); }; $('#dots').append(b); });
+slider.onpointerdown = e => { x0 = e.clientX; clearInterval(timer); slider.setPointerCapture(e.pointerId); };
+slider.onpointerup = e => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) ke(i + (e.clientX < x0 ? 1 : -1)); x0 = null; mulai(); };
+slider.onpointercancel = () => { x0 = null; mulai(); };
+ke(0); mulai();
+
+// Muncul saat di-scroll + angka berhitung
+document.documentElement.classList.add('js');
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+$$('.reveal').forEach(el => io.observe(el));
+$$('[data-n]').forEach(el => { const n = +el.dataset.n; let t0; const step = t => { t0 ??= t; const p = Math.min((t-t0)/1600, 1); el.textContent = Math.round(n*p); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); });
+
+addEventListener('scroll', () => {
+  const y = scrollY;
+  $('#bar').style.transform = `scaleX(${y / (document.body.scrollHeight - innerHeight)})`;
+  $('nav').classList.toggle('solid', y > 40);
+  $('#atas').classList.toggle('on', y > 600);
+  let aktif = ''; $$('section').forEach(s => { if (s.getBoundingClientRect().top < innerHeight/2) aktif = '#' + s.id; });
+  $$('.menu a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === aktif));
+}, { passive: true });
+$('#atas').onclick = () => scrollTo(0, 0);
+$('#burger').onclick = () => { $('.menu').classList.toggle('buka'); $('nav').classList.add('solid'); };
+$$('.menu a').forEach(a => a.onclick = () => $('.menu').classList.remove('buka'));
+document.addEventListener('click', e => { const img = e.target.closest('.foto')?.querySelector('img'); if (img) { $('#lb img').src = img.src; $('#lb').style.display = 'grid'; } });
+$('#lb').onclick = () => $('#lb').style.display = 'none';
+addEventListener('keydown', e => { if (e.key === 'Escape') $('#lb').style.display = 'none'; });
+</script>
 </body>
 </html>
